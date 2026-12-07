@@ -241,7 +241,7 @@ module csr import cvw::*;  #(parameter cvw_t P) (
     .MIP_REGW, .MIE_REGW, .WriteMSTATUSM, .WriteMSTATUSHM,
     .IllegalCSRMAccessM, .IllegalCSRMWriteReadonlyM,
     .MENVCFG_REGW, .CURTASK_FROM_CSRM(CURTASK_REGW));
-assign CURTASK_FROM_PRIV = CURTASK_REGW
+assign CURTASK_FROM_CSR = CURTASK_REGW;
 
   if (P.S_SUPPORTED) begin : csrs
     logic STCE;
