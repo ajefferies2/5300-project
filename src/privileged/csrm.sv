@@ -52,7 +52,7 @@ module csrm  import cvw::*;  #(parameter cvw_t P) (
   output logic                     WriteMSTATUSM, WriteMSTATUSHM, 
   output logic                     IllegalCSRMAccessM, IllegalCSRMWriteReadonlyM,
   output logic [63:0]              MENVCFG_REGW,
-  output logic CURTASK_REGW
+  output logic CURTASK_FROM_CSRM
 );
 
   logic [P.PA_BITS-3:0]            PMPADDR_ARRAY_PREGRAIN_REGW[P.PMP_ENTRIES-1:0];
@@ -63,6 +63,7 @@ module csrm  import cvw::*;  #(parameter cvw_t P) (
   logic                            WriteMTVECM, WriteMEDELEGM, WriteMIDELEGM;
   logic                            WriteCURTASKM, WriteMSCRATCHM, WriteMEPCM, WriteMCAUSEM, WriteMTVALM;
   logic                            WriteMCOUNTERENM, WriteMCOUNTINHIBITM;
+  logic CURTASK_REGW;
 
   // Machine CSRs
   localparam MVENDORID     = 12'hF11;
@@ -72,7 +73,7 @@ module csrm  import cvw::*;  #(parameter cvw_t P) (
   localparam MCONFIGPTR    = 12'hF15;
   localparam MSTATUS       = 12'h300;
   localparam MISA_ADR      = 12'h301;
-  localparam MEDELEG       = 12'h302;
+  localparam MEDELEG       = 13'h302;
   localparam MIDELEG       = 12'h303;
   localparam MIE           = 12'h304;
   localparam MTVEC         = 12'h305;
@@ -288,5 +289,12 @@ module csrm  import cvw::*;  #(parameter cvw_t P) (
       default:       IllegalCSRMAccessM = 1'b1;
     endcase
   end
+  
+  // make sure to load the fresh one
+  always_comb begin
+    if(WriteCURTASKM) CURTASK_FROM_CSRM = CSRWriteValM;
+    else CURTASK_FROM_CSRM = CURTASK_REGW;
+  end
+
   // verilator lint_on WIDTH
 endmodule

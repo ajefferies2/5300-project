@@ -94,7 +94,8 @@ module csr import cvw::*;  #(parameter cvw_t P) (
   //
   output logic [P.XLEN-1:0]        CSRReadValW,               // value read from CSR
   output logic                     IllegalCSRAccessM,         // Illegal CSR access: CSR doesn't exist or is inaccessible at this privilege level
-  output logic                     BigEndianM                 // memory access is big-endian based on privilege mode and STATUS register endian fields
+  output logic                     BigEndianM,                 // memory access is big-endian based on privilege mode and STATUS register endian fields
+  output logic CURTASK_FROM_CSR
 );
 
   localparam MIP = 12'h344;
@@ -239,8 +240,8 @@ module csr import cvw::*;  #(parameter cvw_t P) (
     .MEDELEG_REGW, .MIDELEG_REGW,.PMPCFG_ARRAY_REGW, .PMPADDR_ARRAY_REGW,
     .MIP_REGW, .MIE_REGW, .WriteMSTATUSM, .WriteMSTATUSHM,
     .IllegalCSRMAccessM, .IllegalCSRMWriteReadonlyM,
-    .MENVCFG_REGW, .CURTASK_REGW(CURTASK_REGW));
-
+    .MENVCFG_REGW, .CURTASK_FROM_CSRM(CURTASK_REGW));
+assign CURTASK_FROM_PRIV = CURTASK_REGW
 
   if (P.S_SUPPORTED) begin : csrs
     logic STCE;
