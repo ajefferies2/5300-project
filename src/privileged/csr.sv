@@ -77,6 +77,7 @@ module csr import cvw::*;  #(parameter cvw_t P) (
   output logic                     STATUS_SPP, STATUS_TSR, STATUS_TVM,
   output logic [15:0]              MEDELEG_REGW,
   output logic [P.XLEN-1:0]        SATP_REGW,
+  output logic                     CURTASK_REGW,
   output logic [11:0]              MIP_REGW, MIE_REGW, MIDELEG_REGW,
   output logic                     STATUS_MIE, STATUS_SIE,
   output logic                     STATUS_MXR, STATUS_SUM, STATUS_MPRV, STATUS_TW,
@@ -238,7 +239,7 @@ module csr import cvw::*;  #(parameter cvw_t P) (
     .MEDELEG_REGW, .MIDELEG_REGW,.PMPCFG_ARRAY_REGW, .PMPADDR_ARRAY_REGW,
     .MIP_REGW, .MIE_REGW, .WriteMSTATUSM, .WriteMSTATUSHM,
     .IllegalCSRMAccessM, .IllegalCSRMWriteReadonlyM,
-    .MENVCFG_REGW);
+    .MENVCFG_REGW, .CURTASK_REGW(CURTASK_REGW));
 
 
   if (P.S_SUPPORTED) begin : csrs

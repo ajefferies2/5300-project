@@ -48,6 +48,7 @@ module bpred import cvw::*;  #(parameter cvw_t P) (
   input  logic [P.XLEN-1:0] PCD,                       // Decode stage instruction address. Also the address the branch predictor took
   input  logic [P.XLEN-1:0] PCE,                       // Execution stage instruction address
   input  logic [P.XLEN-1:0] PCM,                       // Memory stage instruction address
+  input logic CURTASK,
 
   input  logic [31:0]      PostSpillInstrRawF,        // Instruction
 
@@ -98,7 +99,7 @@ module bpred import cvw::*;  #(parameter cvw_t P) (
     twoBitPredictor #(P, P.XLEN, P.BPRED_SIZE) DirPredictor(.clk, .reset, .StallF, .StallD, .StallE, .StallM, .StallW,
       .FlushD, .FlushE, .FlushM, .FlushW,
       .PCNextF, .PCM, .BPDirF, .BPDirWrongE,
-      .BranchE, .BranchM, .PCSrcE);
+      .BranchE, .BranchM, .PCSrcE, .CURTASK(CURTASK));
 
   end else if (P.BPRED_TYPE == `BP_GSHARE) begin : Predictor
     gshare #(P, P.XLEN, P.BPRED_SIZE) DirPredictor(.clk, .reset, .StallF, .StallD, .StallE, .StallM, .StallW, .FlushD, .FlushE, .FlushM, .FlushW,

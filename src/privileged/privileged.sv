@@ -98,7 +98,8 @@ module privileged import cvw::*;  #(parameter cvw_t P) (
   input  logic              InvalidateICacheM,                              // fence instruction
   output logic              BigEndianM,                                     // Use big endian in current privilege mode
   // Fault outputs
-  output logic              wfiM, IntPendingM                               // Stall in Memory stage for WFI until interrupt pending or timeout
+  output logic              wfiM, IntPendingM,                               // Stall in Memory stage for WFI until interrupt pending or timeout
+  output logic              CURTASK_FROM_PRIV
 );
 
   logic [4:0]               CauseM;                                         // trap cause

@@ -37,7 +37,9 @@ module twoBitPredictor import cvw::*; #(parameter cvw_t P, parameter XLEN,
   output logic [1:0]       BPDirF,
   output logic             BPDirWrongE,
   input  logic             BranchE, BranchM,
-  input  logic             PCSrcE
+  input  logic             PCSrcE,
+  input logic CURTASK
+
 );
 
   logic [k-1:0]            IndexNextF, IndexM;
@@ -50,8 +52,8 @@ module twoBitPredictor import cvw::*; #(parameter cvw_t P, parameter XLEN,
   // We have k bits to index, but XLEN bits as the input.
   // bit 0 is always 0, bit 1 is 0 if using 4 byte instructions, but is not always 0 if
   // using compressed instructions.  XOR bit 1 with the MSB of index.
-  assign IndexNextF = {PCNextF[k+1] ^ PCNextF[1], PCNextF[k:2]};
-  assign IndexM = {PCM[k+1] ^ PCM[1], PCM[k:2]};
+  assign IndexNextF = {CURTASK, PCNextF[k:2]}; // TODO: implement folding
+  assign IndexM = {CURTASK, PCM[k:2]};
 
 
   ram2p1r1wbe #(.USE_SRAM(P.USE_SRAM), .DEPTH(2**k), .WIDTH(2)) BHT(.clk(clk),
