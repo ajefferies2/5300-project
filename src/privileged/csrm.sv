@@ -73,7 +73,7 @@ module csrm  import cvw::*;  #(parameter cvw_t P) (
   localparam MCONFIGPTR    = 12'hF15;
   localparam MSTATUS       = 12'h300;
   localparam MISA_ADR      = 12'h301;
-  localparam MEDELEG       = 13'h302;
+  localparam MEDELEG       = 12'h302;
   localparam MIDELEG       = 12'h303;
   localparam MIE           = 12'h304;
   localparam MTVEC         = 12'h305;
@@ -184,7 +184,7 @@ module csrm  import cvw::*;  #(parameter cvw_t P) (
     flopenr #(12) MIDELEGreg(clk, reset, WriteMIDELEGM, CSRWriteValM[11:0] & MIDELEG_MASK, MIDELEG_REGW);
   end else assign {MEDELEG_REGW, MIDELEG_REGW} = '0;
 
-  flopenr #(1) CURTASKreg(clk, reset, WriteCURTASKM, CSRWriteValM, CURTASK_REGW); // register wired up
+  flopenr #(1) CURTASKreg(clk, reset, WriteCURTASKM, CSRWriteValM[0], CURTASK_REGW); // register wired up
   flopenr #(P.XLEN) MSCRATCHreg(clk, reset, WriteMSCRATCHM, CSRWriteValM, MSCRATCH_REGW);
   flopenr #(P.XLEN) MEPCreg(clk, reset, WriteMEPCM, NextEPCM, MEPC_REGW);
   flopenr #(P.XLEN) MCAUSEreg(clk, reset, WriteMCAUSEM, {NextCauseM[5], {(P.XLEN-6){1'b0}}, NextCauseM[4:0]}, MCAUSE_REGW);
